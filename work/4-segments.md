@@ -4,15 +4,19 @@
 
 | Nhóm | Định nghĩa (tính được) | Số người | % trên người hoạt động |
 |---|---|---|---|
-| | | | |
+| Ghé qua | `so_ngay_hoat_dong` = 1 | 121 | 38,2% |
+| Học đều | `so_ngay_hoat_dong` ≥ 2 **và** tin tự viết < 5 **và** trả lời bạn học AI = 0 **và** ý sổ < 2 | 167 | 52,7% |
+| Học chủ động | `so_ngay_hoat_dong` ≥ 2 **và** (tin tự viết ≥ 5 **hoặc** trả lời bạn học AI ≥ 1 **hoặc** ý sổ ≥ 2) | 29 | 9,1% |
 
-Đã kiểm nhóm pro user không lẫn tài khoản test, UAT, nội bộ: cách kiểm và kết quả.
+Đã kiểm nhóm pro user không lẫn tài khoản test, UAT, nội bộ: đối chiếu 29 mã thuộc nhóm Học chủ động với `work/clean/excluded_accounts.csv` (28 tài khoản dev / labcoach / hành vi bất thường). **Kết quả: không có mã nào trùng.** Tất cả 4 pro user chọn đều có `nhom_lop = AI20K Level 3-4`.
 
 ## So sánh ba tính năng giữa các nhóm
 
-| Nhóm | Video (số video xem hết…) | Trợ giảng AI (tin tự viết, trả lời bạn học AI…) | Sổ hiểu bài |
+| Nhóm | Video (số video xem hết N3 – trung bình) | Trợ giảng AI (tin tự viết / trả lời bạn học AI – trung bình) | Sổ hiểu bài (ý viết – trung bình) |
 |---|---|---|---|
-| | | | |
+| Ghé qua | 0,31 | 0,84 tin tự viết · 0,01 trả lời | 0,18 |
+| Học đều | 3,48 | 0,37 tin tự viết · 0,00 trả lời | 0,04 |
+| Học chủ động | **6,79** | **8,14** tin tự viết · **0,66** trả lời | **2,21** |
 
 ## Chân dung 4 pro user (mỗi người đọc 2)
 

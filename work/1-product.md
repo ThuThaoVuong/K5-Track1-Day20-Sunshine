@@ -4,7 +4,8 @@
 
 | Bước bạn làm | File và sự kiện | Cột quan trọng | Dấu vết này nói được gì, không nói được gì |
 |---|---|---|---|
-| | | | |
+| Đăng nhập Preclass, vào **Lớp học AI**, chọn một module AI LLM Foundation, chọn bài AI là gì | **File 03** – Sự kiện mở video bài giảng. | Thời điểm mở video, module/bài học được chọn, video được truy cập. | Cho biết người học đã mở video và bắt đầu tiếp cận bài giảng. Không chứng minh người học đã thực sự xem hoặc hiểu nội dung. |
+| Xem video ít nhất 3 phút, theo dõi các thao tác phát, dừng, tua video. | **File 04** – Sự kiện xem video và tương tác với câu hỏi bật lên giữa video. | Thời lượng xem, thời điểm phát/dừng/tua, thời điểm câu hỏi xuất hiện và lựa chọn trả lời của người học. | Cho biết người học đã tương tác với video như thế nào và có phản hồi câu hỏi trong quá trình học hay không. Không chứng minh người học tập trung liên tục hoặc đã ghi nhớ kiến thức. |
 
 **Câu hỏi Snoop và câu trả lời** (ảnh chụp): ![](./img/snoop-1.png)
 

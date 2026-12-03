@@ -61,9 +61,18 @@ Khớp … / 10. Những trường hợp lệch và vì sao:
 | | | | | |
 
 ### B. Theo tính năng
-- **Video:**
-- **Trợ giảng AI:**
-- **Sổ hiểu bài:**
+Script: [dashboard/build_partB.py](dashboard/build_partB.py). Bảng tổng hợp `dashboard/partB_*.csv` chỉ chứa số, không có chữ người học. Đã lọc 28 tài khoản theo `work/clean/excluded_accounts.csv` (N1); script tự đọc file này.
+
+- **Video:** *(chờ `work/clean/user_video.csv` của Thảo, theo luật "xem hết" ở N3)*. Biểu đồ dự kiến: trục ngang là % độ dài video, trục dọc là số người còn xem tới mốc đó.
+- **Trợ giảng AI: người học hỏi ở đoạn nào?** ![](dashboard/partB_ai_vi_tri.png)
+  - 2.049 tin của 295 người. **25,7% là tin bấm nút** (bôi đen slide hoặc "Vì sao mình chọn sai câu này?"), tách theo câu mở đầu cố định.
+  - Có 1.340 tin hỏi dưới video ghi được vị trí. Tin dồn vào **giây 150–210** của bài: 31,6% số tin. Riêng tin bấm nút còn dồn hơn: 46,7% nằm ở khúc này. Có thể đây là chỗ slide có câu gợi ý để bôi đen.
+  - **19,5% tin gửi ở giây 0–30**, gần như toàn bộ là tin tự gõ (254/261): hỏi trước khi xem hoặc lúc video chưa phát. Chưa kết luận đây là chỗ vướng; cần đọc nhãn Chặng 3 xem có phải chào hỏi, hỏi chung kiểu "bài này giảng gì" không.
+  - Số tin giảm mạnh theo ngày học: ngày 1 có 497 tin (100 người), ngày 4 có 485 tin, từ ngày 10 trở đi dưới 65 tin mỗi ngày.
+- **Sổ hiểu bài, từ ngày ra mắt 17/11:** ![](dashboard/partB_so_hieu_bai.png)
+  - Phễu cả giai đoạn: **115 người mở sổ → 25 người viết và được Snoop nhận xét (21,7%) → 15 người viết lại sau nhận xét (60% số người viết)**.
+  - Ngày 27/11 vọt lên 45 người mở sổ, các ngày khác 4–11 người. Cùng ngày đó số người vào app cũng tăng (69 người). Có thể do lớp nhắc dùng sổ; data không ghi lý do.
+  - Mẫu số của phễu là số người mở sổ. Tỷ lệ "dùng sổ" trên người hoạt động từ 17/11 chờ Thảo chốt N4.
 
 ### C. Phân nhóm người dùng (điền ở Chặng 4)
 

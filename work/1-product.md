@@ -22,8 +22,8 @@ Câu trả lời đó có giúp bạn hiểu không, vì sao: **Có.** Hỏi "ML
 
 | | Core action (ai · làm gì · với cái gì · thế nào là xong) | Core value event | Vì sao không phải chỉ là thao tác |
 |---|---|---|---|
-| **Cả Preclass** | Người học · học xong · một ngày học N · **xong** khi đã xem phần lớn video ngày N (luật N3) **và** tự xử lý ít nhất 1 ý: tự hỏi hoặc hỏi sâu với AI, nêu ý khi trả lời bạn học AI, hoặc viết 1 ý vào sổ | Tự giải thích đúng 1 ý chính (gần nhất: bản viết trong sổ được Snoop nhận xét không còn phần "nên sửa") | Mở app, mở video chỉ cho thấy app được dùng. Giá trị là hiểu bài, nên phải có cả tiếp nhận (xem) lẫn tự xử lý (hỏi, giải thích) |
-| **Xem video** | Người học · xem · 1 video của ngày đang học · **xong** khi phần đã phát (gộp đoạn trùng) ≥ ngưỡng % `do_dai_giay` | Nắm được nội dung. Lẽ ra đo bằng trả lời đúng câu hỏi bật lên, nhưng data không ghi câu trả lời | `video_opened` chỉ là bấm mở; `video_ended` có thể do tua tới cuối; đoạn phát lúc tab ẩn (`hidden`) có thể không ai xem |
+| **Cả Preclass** | Người học · học xong · một ngày học N · **xong** khi có ít nhất 1 video ngày N đạt ≥90% độ dài (luật N3) **và** tự xử lý ít nhất 1 ý trong cùng ngày học: tự hỏi hoặc hỏi sâu với AI, nêu ý khi trả lời bạn học AI, hoặc viết 1 ý vào sổ | Tự giải thích đúng 1 ý chính (gần nhất: bản viết trong sổ được Snoop nhận xét không còn phần "nên sửa") | Mở app, mở video chỉ cho thấy app được dùng. Giá trị là hiểu bài, nên phải có cả tiếp nhận (xem) lẫn tự xử lý (hỏi, giải thích) |
+| **Xem video** | Người học · xem · 1 video của ngày đang học · **xong** khi phần đã phát (gộp đoạn trùng) ≥ **90%** `do_dai_giay` (N3) | Nắm được nội dung. Lẽ ra đo bằng trả lời đúng câu hỏi bật lên, nhưng data không ghi câu trả lời | `video_opened` chỉ là bấm mở; `video_ended` có thể do tua tới cuối; đoạn phát lúc tab ẩn (`hidden`) có thể không ai xem |
 | **Trợ giảng AI** | Người học · *tự* hỏi chỗ vướng (bỏ tin do nút tự điền) hoặc trả lời bạn học AI · về đoạn đang học · **xong** khi đi tiếp được: hỏi sâu cùng ý, nêu ý riêng, hoặc xem tiếp mà không hỏi lại y câu cũ | Chỗ vướng được gỡ. Không có dấu vết trực tiếp, phải suy từ hành vi sau câu trả lời | "AI đã trả lời" là output. Nhiều tin có khi do AI trả lời chưa trúng; khoảng 21% tin là do nút bôi đen tự điền |
 | **Sổ hiểu bài** | Người học · viết lại bằng lời mình · 1 ý chính (`y_chinh`) · **xong** khi được Snoop nhận xét, và đã sửa nếu Snoop chỉ ra chỗ sai | Nhận xét không còn phần "nên sửa", hoặc trả lời đúng khi ôn tập | Mở tab chưa phải là học: 115 người mở sổ, chỉ 27 người viết ít nhất 1 ý |
 
@@ -33,7 +33,7 @@ Câu trả lời đó có giúp bạn hiểu không, vì sao: **Có.** Hỏi "ML
 
 **Quan sát từ data** (`02_app_sessions`, `04_video_events` nối `03_videos`). Đã lọc 28 tài khoản theo danh sách chung `work/clean/excluded_accounts.csv` (N1).
 
-- **Vào theo đợt:** 580 người, 1.899 phiên từ 25/09. Chỉ tính những tuần có vào app: **69,5%** số tuần đó người học vào đúng 1 ngày. Số người mỗi ngày trung vị 20 nhưng vọt lên **173 vào 9/11**.
+- **Vào theo đợt:** 580 người, 1.899 phiên từ 25/09. Chỉ tính những tuần có vào app: **69,5%** số tuần đó người học vào đúng 1 ngày. Số này chỉ đếm `session_started` ở file 02, toàn kỳ từ 25/09. Metric 5 của Chặng 2 ra 1,92 ngày/người/tuần vì đếm dấu vết ở mọi file và chỉ trong 17–30/11. Số người mỗi ngày trung vị 20 nhưng vọt lên **173 vào 9/11**.
 - **Ngày thường, buổi sáng:** thứ Hai đến thứ Sáu chiếm **85,7%** số phiên; khung 6–11h chiếm **38,9%**.
 - **Nội dung ngày N xem quanh ngày đỉnh** (đợt tháng 11):
 

@@ -2,4 +2,5 @@
 
 | Chặng | Dùng AI để làm gì (công cụ, model) | AI sai, hời hợt hoặc bỏ sót ở đâu | Chúng tôi tự sửa hay tự quyết lại điều gì |
 |---|---|---|---|
-| | | | |
+| 1 (Dương) | Claude Code (Claude Opus 5.5): tra mô tả data để lập bản đồ dấu vết; viết code pandas đếm nhịp vào app và ngày đỉnh xem nội dung từng ngày học | Ban đầu viết "ngày đỉnh nhích lên mỗi ngày làm việc", nhưng hai ngày đỉnh 14/11 và 21/11 là thứ Bảy. Các số đầu tiên tính với bộ lọc tạm 26 tài khoản | Kiểm lại thứ trong tuần của các ngày đỉnh rồi sửa câu kết luận. Chạy lại toàn bộ số khi Thảo chốt danh sách lọc 28 tài khoản. Tự chọn nhịp đo theo ngày học / tuần, không theo DAU |
+| 2 (Dương) | Claude Code (Claude Opus 5.5): viết script vẽ dashboard phần A, B (`work/dashboard/`); tính lại metric của Thảo để kiểm chéo | (1) Phễu Sổ hiểu bài lúc đầu đếm theo file 08 nên ra 25 người viết, trong khi N4 ra 27: có 2 người có bản viết ở file 07 mà file 08 không ghi lần nhận xét. (2) % tin bấm nút toàn kỳ (25,7%) khác số của Thảo (31,4%) vì khác khoảng thời gian. (3) Activation tính lại ra 166/580, không khớp 154/580 trong bảng metric | (1) Chuyển phễu sang file 07 và ghi chỗ lệch là một dấu vết thiếu. (2) Trên dashboard chỉ dùng số của khung chung 17–30/11; biểu đồ vị trí giữ toàn kỳ nhưng ghi rõ. (3) Không đưa activation lên thẻ KPI cho tới khi Thảo kiểm lại |

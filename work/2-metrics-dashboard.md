@@ -104,18 +104,32 @@ Dùng duy nhất `work/clean/excluded_accounts.csv`; loại **28/2.115** tài kh
 
 ## Dashboard (Bước 5)
 
-**Ảnh dashboard:** `dashboard/dashboard.png` · **Nguồn:** link Sheets hoặc Looker Studio (quyền xem), hoặc file trong `dashboard/`
+**Ảnh dashboard:** [dashboard/dashboard.png](dashboard/dashboard.png) · **Nguồn:** các script Python trong `dashboard/`. Chạy theo thứ tự ghi ở đầu `build_dashboard.py`. Bảng `partA_*.csv`, `partB_*.csv` chỉ chứa số tổng hợp.
+
+**Kiểm chéo với metric của Thảo:** `dashboard/n3_video.py` tính lại luật N3 và ra đúng số của Thảo (1.965 cặp mở, 1.145 cặp đo được, 815 cặp đạt ngưỡng, 100/310 người). `dashboard/kpi_weekly.py` cũng ra đúng 317 người hoạt động, 82 người tự hỏi, 27 người viết sổ, 183/582 tin bấm nút, North Star 63 ngày học của 45 người. Retention khớp 103/159. **Activation chưa khớp:** theo luật mô tả ở metric 1, `kpi_compare.py` ra **166/580 = 28,6%**, còn bảng metric ghi 154/580. Vì vậy activation chưa đưa lên thẻ, chờ Thảo kiểm lại.
 
 ### A. Tổng quan (tối đa 6 thẻ)
 
-| Thẻ | Con số | Định nghĩa | Mẫu số | Output hay outcome |
-|---|---|---|---|---|
-| | | | | |
+Khung chung 17–30/11. Cột "So với" là tuần 17–22/11 → tuần 23–29/11, riêng retention so với kỳ trước.
+
+| Thẻ | Con số | Định nghĩa | Mẫu số | So với | Output hay outcome |
+|---|---|---|---|---|---|
+| North Star: ngày học hoàn tất có tự xử lý | **63** (45 người) | Cặp người × ngày học có ≥1 video phát ≥90% **và** có tự hỏi / trả lời bạn học AI / viết sổ trong cùng ngày học | Đếm, không có mẫu số | 36 → 27 | Outcome proxy |
+| Xem hoàn thành video | **32,3%** | Người có ≥1 video phát ≥90% độ dài (gộp đoạn trùng) | 100/310 người mở video | 42,4% → 21,9% | Outcome proxy |
+| Quay lại tuần kế tiếp | **64,8%** | Hoạt động tuần 17–22/11 và có ≥1 ngày hoạt động tuần 23–29/11 | 103/159 người hoạt động tuần 17–22 | Kỳ trước (10–16 → 17–22/11): 37,1% (131/353) | Outcome hành vi |
+| Tự hỏi trợ giảng Snoop | **25,9%** | Người có ≥1 câu hỏi tự gõ (**không tính tin bấm nút**, không tính tin cộc lốc vì chưa có nhãn) | 82/317 người hoạt động | 21,4% → 21,9% | Output |
+| Viết Sổ hiểu bài | **8,5%** | Người viết ≥1 ý trong sổ (file 07) | 27/317 người hoạt động từ 17/11 | 5,0% → 6,9% | Output gần outcome |
+| Canh chừng: tin AI do nút tự điền | **31,4%** | Tin khớp 2 câu mở đầu do app tự điền / tổng tin chat | 183/582 tin | 29,8% → 31,5% | Guardrail |
+
+Tử số và mẫu số của mỗi thẻ cùng nhóm người (đã lọc N1) và cùng khoảng thời gian. Hai tuần không cộng lại bằng cả khung vì cả khung có thêm ngày 30/11, và một người có thể hoạt động ở cả hai tuần.
 
 ### B. Theo tính năng
 Script: [dashboard/build_partB.py](dashboard/build_partB.py). Bảng tổng hợp `dashboard/partB_*.csv` chỉ chứa số, không có chữ người học. Đã lọc 28 tài khoản theo `work/clean/excluded_accounts.csv` (N1); script tự đọc file này.
 
-- **Video:** *(chờ `work/clean/user_video.csv` của Thảo, theo luật "xem hết" ở N3)*. Biểu đồ dự kiến: trục ngang là % độ dài video, trục dọc là số người còn xem tới mốc đó.
+- **Video: người học bỏ dở ở đâu?** ![](dashboard/partB_video_bo_do.png)
+  - Một cặp người × video "còn xem tới mốc x%" khi điểm x% nằm trong hợp các đoạn đã phát. Tua qua thì không tính là đã xem. Mẫu số là 1.145 cặp đo được (khung 17–30/11).
+  - **Tụt mạnh nhất ở đầu video:** từ 96% ở mốc 0% còn 87% ở mốc 10%; riêng mốc 1% → 2% mất 4,9 điểm. Sau đó giảm đều và chậm: 79% ở giữa video, 74% ở mốc 90%, 69% xem tới cuối.
+  - **Chưa thấy trong biểu đồ:** 820/1.965 cặp mở video (42%) không đo được, vì không có đoạn phát nào hoặc video không có độ dài. Phần lớn là mở rồi rời đi ngay, nên tỷ lệ bỏ ở đầu video thực tế còn cao hơn.
 - **Trợ giảng AI: người học hỏi ở đoạn nào?** ![](dashboard/partB_ai_vi_tri.png)
   - **Khoảng thời gian: toàn kỳ 16/09–30/11** (2.049 tin của 295 người), không dùng khung chung 17–30/11 của N2. Biểu đồ này hỏi "người học vướng ở đâu trong bài", cần đủ chấm; khung 17–30/11 chỉ có 582 tin. Tỷ lệ tin bấm nút trên dashboard dùng **31,4% (183/582, khung 17–30/11)** ở metric 8, không dùng số toàn kỳ. Biểu đồ vẫn tách tin bấm nút (màu cam) theo cùng hai câu mở đầu như metric 8.
   - Có 1.340 tin hỏi dưới video ghi được vị trí. Tin dồn vào **giây 150–210** của bài: 31,6% số tin. Riêng tin bấm nút còn dồn hơn: 46,7% nằm ở khúc này. Có thể đây là chỗ slide có câu gợi ý để bôi đen.
@@ -133,8 +147,8 @@ Script: [dashboard/build_partB.py](dashboard/build_partB.py). Bảng tổng hợ
 
 | # | Điều thấy (có số) | Vì sao có thể như vậy | Nên làm gì hoặc kiểm gì tiếp |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | **Tỷ lệ xem hoàn thành giảm gần một nửa, từ 42,4% (64/151) tuần 17–22 xuống 21,9% (53/242) tuần 23–29.** Tuần 23–29 có 142 người mở video mà tuần trước không hoạt động; nhóm này chỉ 14,1% xem hoàn thành ≥1 video, và chủ yếu mở video ngày học 1. Người quay lại cũng giảm, nhưng ít hơn: còn 33,0% | Đợt người mới vào muộn (khớp với "đuôi học bù" ở Chặng 1): mở bài đầu để xem thử chứ chưa học thật. Người cũ đang học tới ngày 13–14, nội dung mới hơn và có thể khó hơn | Theo dõi tỷ lệ xem hoàn thành **tách theo người mới / người quay lại**, đừng gộp chung. Kiểm xem nhóm mới có lịch lớp khác không (data không có lịch lớp) |
+| 2 | **Bỏ dở dồn vào 10% đầu video:** số cặp còn xem tụt từ 96% xuống 87%, sau đó mỗi 10% độ dài chỉ mất khoảng 1–3 điểm. Thêm 42% cặp mở video không có đoạn phát nào đo được | Người học mở để xem bài này nói gì rồi chuyển đi, hoặc vào nhầm bài. Đã qua được phần mở đầu thì thường xem gần hết | Kiểm phần mở đầu của các video có tỷ lệ bỏ ở 10% đầu cao nhất. Thử đưa câu hỏi mở đầu và mục tiêu bài lên sớm hơn. Cần sự kiện ghi người học rời trang khi chưa phát gì |
+| 3 | **Giả thuyết 2 của Thảo chưa được ủng hộ:** trong 159 người hoạt động tuần 17–22, người có tự hỏi Snoop quay lại tuần sau 55,9% (19/34), người không tự hỏi quay lại 67,2% (84/125). **Giả thuyết 3 chưa đủ data:** chỉ 8 người viết sổ trong tuần 17–22, có 4 người quay lại (50,0%), so với 61,3% (19/31) ở nhóm chỉ mở sổ | Người tự hỏi có thể là người đang vướng hoặc chỉ ghé hỏi một lần. Retention đo "có quay lại", không đo "hiểu bài". Mẫu 34 người và 8 người còn quá nhỏ | Kiểm lại giả thuyết 2 với nhãn Chặng 3: tách `tu_hoi` / `hoi_sau` khỏi `coc_loc`. Thêm vài tuần data rồi kiểm lại giả thuyết 3. Chưa đủ căn cứ để đầu tư theo hướng "đẩy người học hỏi AI nhiều hơn" |
 
-Giả thuyết ở Bước 1 được kiểm: đúng, sai, hay chưa đủ data?
+**Giả thuyết ở Bước 1:** giả thuyết 2 **chưa được ủng hộ** (55,9% so với 67,2%, n = 34 / 125); giả thuyết 3 **chưa đủ data** (n = 8); giả thuyết 1 chưa kiểm, chờ Thảo.

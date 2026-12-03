@@ -4,9 +4,13 @@
 
 | Bước bạn làm | File và sự kiện | Cột quan trọng | Dấu vết này nói được gì, không nói được gì |
 |---|---|---|---|
+| Đăng nhập Preclass, vào **Lớp học AI**, chọn một module AI LLM Foundation, chọn bài AI là gì *(Thảo)* | **File 03** – Sự kiện mở video bài giảng. | Thời điểm mở video, module/bài học được chọn, video được truy cập. | Cho biết người học đã mở video và bắt đầu tiếp cận bài giảng. Không chứng minh người học đã thực sự xem hoặc hiểu nội dung. |
+| Xem video ít nhất 3 phút, theo dõi các thao tác phát, dừng, tua video. *(Thảo)* | **File 04** – Sự kiện xem video và tương tác với câu hỏi bật lên giữa video. | Thời lượng xem, thời điểm phát/dừng/tua, thời điểm câu hỏi xuất hiện và lựa chọn trả lời của người học. | Cho biết người học đã tương tác với video như thế nào và có phản hồi câu hỏi trong quá trình học hay không. Không chứng minh người học tập trung liên tục hoặc đã ghi nhớ kiến thức. |
 | Hỏi Snoop một câu *(Dương)* | `05_tutor_chat`: 1 dòng, `kenh = video_question`, `kieu = question` | `cau_hoc_vien_viet`, `cau_ai_tra_loi`, `vi_tri_trong_video_giay` | **Được:** hỏi gì, ở đâu trong bài, AI đáp gì. **Không:** có đọc, có hiểu câu trả lời không. Bấm mốc giờ Snoop gợi ý (nếu được ghi) chỉ thành `video_seeked` ở file 04, không nối được với câu trả lời. |
 | Bôi đen câu gợi ý trên slide, bấm hỏi *(Dương)* | `05_tutor_chat`: 1 dòng `kieu = question`, giống hệt câu tự gõ | `cau_hoc_vien_viet` mở đầu "giải thích giúp mình đoạn này trong bài giảng: …" | **Có thể nói sai:** không có cột đánh dấu tin do nút sinh ra, chỉ tách được nhờ câu mở đầu (434/2.213 tin ≈ 20%). Không tách thì số câu "tự hỏi" bị thổi phồng. Bôi đen mà không bấm hỏi thì không có dấu vết. |
 | Mở Sổ hiểu bài, viết 1 ý, nhờ Snoop nhận xét *(Dương)* | `08_notebook_events`: `so_hieu_bai_opened` → `so_hieu_bai_reviewed` → `so_hieu_bai_closed`. `07_notebook_entries`: 1 dòng cho ý đã viết | 08: `module`, `so_y_da_viet`, `lan_nho_nhan_xet`, `so_giay`. 07: `hoc_vien_viet`, `snoop_nhan_xet`, `so_lan_nho_nhan_xet` | **Được:** viết ý nào, nhờ nhận xét mấy lần, Snoop bảo sửa gì. **Không:** các bản viết trước (07 chỉ giữ bản cuối). **Có thể nói sai:** `closed` chỉ có 19 dòng so với 499 dòng `opened`, nên không đo được thời gian mở sổ. |
+
+**Câu hỏi Snoop và câu trả lời** (Thảo): ![](./img/snoop-thao.png)
 
 **Câu hỏi Snoop và câu trả lời** (Dương): ![](./img/snoop-duong.png)
 

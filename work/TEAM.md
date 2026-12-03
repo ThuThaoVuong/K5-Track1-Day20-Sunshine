@@ -2,8 +2,9 @@
 
 | | Họ tên | GitHub |
 |---|---|---|
-| Người 1 | | |
+| Người 1 | Vương Thu Thảo| `ThuThaoVuong` |
 | Người 2 | | |
+| Người 3 | | |
 
 ## Ai làm phần nào
 

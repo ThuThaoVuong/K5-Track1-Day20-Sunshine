@@ -1,9 +1,11 @@
-"""Ghép dashboard.png: phần A (6 thẻ KPI) + phần B (ba tính năng) + chỗ cho phần C.
+"""Ghép dashboard.png: phần A (6 thẻ KPI) + phần B (ba tính năng) + phần C (ba nhóm).
 Chạy từ gốc repo, sau các script partB và kpi:
   python work/dashboard/kpi_weekly.py
   python work/dashboard/kpi_compare.py
   python work/dashboard/build_partB.py
   python work/dashboard/build_partB_video.py
+  python work/dashboard/build_partB_nhan.py
+  python work/dashboard/build_partC.py
   python work/dashboard/build_dashboard.py
 """
 import textwrap
@@ -61,9 +63,11 @@ TAG = {"Outcome proxy": "#008a17", "Outcome hành vi": "#008a17", "Output": "#66
 plt.rcParams.update({"font.family": "DejaVu Sans"})
 
 imgs = [mpimg.imread(OUT / f) for f in
-        ["partB_video_bo_do.png", "partB_ai_vi_tri.png", "partB_so_hieu_bai.png"]]
+        ["partB_video_bo_do.png", "partB_ai_vi_tri.png", "partB_ai_nhan.png",
+         "partB_so_hieu_bai.png", "partC_nhom.png"]]
 W = 10.0
-heights = [0.9, 4.6, 0.5] + [W * i.shape[0] / i.shape[1] for i in imgs] + [0.5, 1.0]
+ratio = [W * i.shape[0] / i.shape[1] for i in imgs]
+heights = [0.9, 4.6, 0.5] + ratio[:4] + [0.5, ratio[4]]
 fig = plt.figure(figsize=(W, sum(heights)), dpi=150, facecolor=PAGE)
 gs = fig.add_gridspec(len(heights), 1, height_ratios=heights, hspace=0.05,
                       left=0.03, right=0.97, top=0.995, bottom=0.005)
@@ -94,16 +98,13 @@ for k, (title, value, defin, denom, comp, tag) in enumerate(CARDS):
     ax.text(0.95, 0.66, tag, fontsize=7.5, color="white", va="center", ha="right",
             bbox=dict(boxstyle="round,pad=0.25", fc=TAG[tag], ec="none"))
 
-header(fig.add_subplot(gs[2]), "B. Theo tính năng", "Video · Trợ giảng AI · Sổ hiểu bài")
+header(fig.add_subplot(gs[2]), "B. Theo tính năng", "Video · Trợ giảng AI (vị trí, loại tin) · Sổ hiểu bài")
+header(fig.add_subplot(gs[7]), "C. Phân nhóm người dùng",
+       "Ghé qua: 1 ngày · Học đều: ≥2 ngày, ít tự xử lý · Học chủ động: ≥2 ngày và tự viết ≥5 tin / trả lời bạn học AI / ≥2 ý sổ")
 for k, im in enumerate(imgs):
-    ax = fig.add_subplot(gs[3 + k])
+    ax = fig.add_subplot(gs[3 + k if k < 4 else 8])
     ax.imshow(im)
     ax.axis("off")
-header(fig.add_subplot(gs[6]), "C. Phân nhóm người dùng", "")
-ax = fig.add_subplot(gs[7])
-ax.axis("off")
-ax.text(0.5, 0.5, "Chờ Chặng 4: work/clean/segments.csv (Thảo)", ha="center", va="center",
-        color=INK2, fontsize=10, style="italic")
 fig.savefig(OUT / "dashboard.png", facecolor=PAGE)
 print("saved", OUT / "dashboard.png")
 for c in CARDS:

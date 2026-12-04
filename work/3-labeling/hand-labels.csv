@@ -26,6 +26,6 @@ stt,ma_tin,nhan_nguoi_1,nhan_nguoi_2,nhan_chot,ghi_chu
 25,T01075,tu_hoi,hoi_sau,tu_hoi,luật 3: sang ý khác so với tin trước (RLHF -> Othello-GPT)
 26,T01068,tu_hoi,tu_hoi,tu_hoi,hai người khớp
 27,T01080,hoi_sau,hoi_sau,hoi_sau,hai người khớp
-28,T02079,tu_hoi,tu_hoi,tu_hoi,hai người khớp
+28,T02079,tu_hoi,tu_hoi,bam_nut,"luật 1: tin mở đầu bằng câu nút bôi đen ""giải thích giúp mình đoạn này..."" (hai người cùng gắn tu_hoi, sửa khi soát lại)"
 29,T00421,tu_hoi,ngoai_bai,tu_hoi,luật 9: câu hỏi về lớp học tính là tu_hoi; lưỡng lự với ngoai_bai
 30,T02188,tu_hoi,tu_hoi,tu_hoi,hai người khớp

@@ -10,7 +10,7 @@
 
 Đã kiểm nhóm pro user không lẫn tài khoản test, UAT, nội bộ: đối chiếu 29 mã thuộc nhóm Học chủ động với `work/clean/excluded_accounts.csv` (28 tài khoản dev / labcoach / hành vi bất thường). **Kết quả: không có mã nào trùng.** Tất cả 4 pro user chọn đều có `nhom_lop = AI20K Level 3-4`.
 
-**4 pro user** (chọn theo luật, chờ Thảo xác nhận). Script: [clean/chon_pro_user.py](clean/chon_pro_user.py), danh sách: [clean/pro_users.csv](clean/pro_users.csv). Luật: trong 29 người Học chủ động, lấy người (1) đạt ≥2/3 tiêu chí chủ động, (2) tin bấm nút ít hơn tin tự viết, (3) phần video phát lúc tab ẩn ≤30% (trung bình mọi người 14%); rồi xếp theo số ngày hoạt động, lấy 4.
+**4 pro user**. Script: [clean/chon_pro_user.py](clean/chon_pro_user.py), danh sách: [clean/pro_users.csv](clean/pro_users.csv). Luật: trong 29 người Học chủ động, lấy người (1) đạt ≥2/3 tiêu chí chủ động, (2) tin bấm nút ít hơn tin tự viết, (3) phần video phát lúc tab ẩn ≤30% (trung bình mọi người 14%); rồi xếp theo số ngày hoạt động, lấy 4.
 
 | Pro user | Mã | Ngày hoạt động | Video xem hết | Tin tự viết / bấm nút | Trả lời bạn học AI | Ý sổ | Người đọc |
 |---|---|---|---|---|---|---|---|

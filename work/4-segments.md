@@ -10,6 +10,17 @@
 
 Đã kiểm nhóm pro user không lẫn tài khoản test, UAT, nội bộ: đối chiếu 29 mã thuộc nhóm Học chủ động với `work/clean/excluded_accounts.csv` (28 tài khoản dev / labcoach / hành vi bất thường). **Kết quả: không có mã nào trùng.** Tất cả 4 pro user chọn đều có `nhom_lop = AI20K Level 3-4`.
 
+**4 pro user** (chọn theo luật, chờ Thảo xác nhận). Script: [clean/chon_pro_user.py](clean/chon_pro_user.py), danh sách: [clean/pro_users.csv](clean/pro_users.csv). Luật: trong 29 người Học chủ động, lấy người (1) đạt ≥2/3 tiêu chí chủ động, (2) tin bấm nút ít hơn tin tự viết, (3) phần video phát lúc tab ẩn ≤30% (trung bình mọi người 14%); rồi xếp theo số ngày hoạt động, lấy 4.
+
+| Pro user | Mã | Ngày hoạt động | Video xem hết | Tin tự viết / bấm nút | Trả lời bạn học AI | Ý sổ | Người đọc |
+|---|---|---|---|---|---|---|---|
+| 1 | HV66CBDC | 6 | 24 | 14 / 0 | 1 | 3 | Nguyễn Ánh Dương |
+| 2 | HVE1F2C5 | 6 | 5 | 8 / 0 | 3 | 0 | Nguyễn Ánh Dương |
+| 3 | HV8B9262 | 5 | 2 | 13 / 0 | 8 | 0 | Đinh Lê Thịnh |
+| 4 | HV368544 | 3 | 2 | 7 / 2 | 1 | 0 | Đinh Lê Thịnh |
+
+Số đếm trong khung 17–30/11. Bị loại dù đạt ≥2 tiêu chí: HVDEC27B (56% thời lượng phát lúc tab ẩn), HV470EA3 (6 tin bấm nút, 5 tin tự viết). Đáng chú ý ở chiều ngược lại: HVFE6ABE nhiều ngày nhất nhóm (8 ngày, 34 video, 16 ý sổ) nhưng 16 tin bấm nút so với 3 tin tự viết, nên chỉ đạt 1 tiêu chí.
+
 ## So sánh ba tính năng giữa các nhóm
 
 | Nhóm | Video (số video xem hết N3 – trung bình) | Trợ giảng AI (tin tự viết / trả lời bạn học AI – trung bình) | Sổ hiểu bài (ý viết – trung bình) |
@@ -22,7 +33,12 @@
 
 | Mã | Học lúc nào, bao lâu một lần | Hỏi gì, ở đâu | Nhãn A của các tin (bao nhiêu tin mỗi mức) | Sâu thật hay chỉ nhắn nhiều | Dùng AI để hiểu hay để lấy đáp án | Chấm 5 câu trả lời của AI | Người đọc |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| HV66CBDC (pro user 1) | **Theo đợt, về đêm.** 6 ngày (18–27/11), chỉ máy tính, 89% dấu vết rơi vào 19h–2h. Riêng tối thứ Sáu 20/11 (20h16 → 0h17) mở liền 34 video từ ngày học 1 tới 9, theo thứ tự: học bù cả tuần trong một đêm. 24 video đạt N3; phát lúc tab ẩn 28% số lần gửi | Hỏi định nghĩa ("eval là chỉ số gì" `T01752`, "ticket là gì" `T01763`), phần lớn ở 3,5 phút đầu video. Ngày học 9 gửi dồn 8 tin trong 6 phút (23h53–23h58, `T01753`–`T01760`), xoay quanh trace và eval harness. Viết 3 ý vào sổ cùng tối 20/11, mỗi ý nhờ nhận xét 1 lần, không sửa lại dù Snoop chỉ ra chỗ thiếu | 14 tin: `tu_hoi` 5 · `bam_nut` 4 (nghi chép: 4 câu viết chuẩn, gửi trong 1 phút cùng một vị trí, khác hẳn cách gõ thường ngày, `T01753`–`T01756`; Snoop báo ý nằm trong ghi chú slide) · `hoi_sau` 2 · `neu_y_rieng` 2 · `coc_loc` 1 | **Học nhiều, hỏi chưa sâu.** Xem hết nhiều video nhất trong 4 người, nhưng chỉ 4/14 tin là hỏi sâu / nêu ý. Có một lần nêu ý thật: so sánh eval harness với agent harness (`T01758`), Snoop sửa lại cho đúng. Theo luật nhóm thì 14 tin tự viết, nhưng 4 tin nghi chép câu gợi ý: số đếm làm người này trông chủ động hơn thực tế | **Để hiểu**: hỏi khái niệm, xin giải thích "hiểu đơn giản" (`T01760`). Không xin đáp án bài tập, không phản biện AI | 4/5 đạt. Đúng và rõ: `T01750`, `T01752`, `T01758` (sửa đúng chỗ hiểu sai), `T01760`. **Từ chối nhầm** `T01763`: bảo "ticket" ngoài phạm vi bài, câu sau (`T01764`) lại trả lời và trỏ đúng Phần 1 của bài | Nguyễn Ánh Dương |
+| HVE1F2C5 (pro user 2) | **Đều, ban ngày, mỗi lần một ngày học.** 12 ngày (9–30/11; 6 ngày trong 17–30/11), 59% dấu vết lúc 9h–13h và 25% lúc 17h–18h, ngày thường. Dùng điện thoại 6 phiên, máy tính 4, máy tính bảng 1. Học trọn từng ngày học: ngày 4 vào 10/11, ngày 3 vào 11/11, ngày 5 rải 12–20/11; hầu hết video đạt ≥96%. Ít tua tới (16/64 lần tua). Mở sổ 3 lần, không viết | Hỏi về prompt, agent, nén ngữ cảnh; nhiều nhất ở ngày học 4. Hay tranh luận với bạn học AI Ducky và Naveen: phản bác Ducky về nén ngữ cảnh 3 lượt liền (`T00898`–`T00900`). Khi bị bạn học AI hỏi vặn thì quay sang nhờ Snoop trả lời hộ ("nhờ thầy trả lời nhé" `T00901`, `T01141`) | 34 tin: `hoi_sau` 10 · `dap_ngan` 9 · `tu_hoi` 7 · `neu_y_rieng` 5 · `bam_nut` 3 | **Sâu thật một phần.** 15/34 tin là hỏi sâu / nêu ý: góp ý prompt có lý do và ví dụ (`T00846`, `T00847`), so sánh hoàn phí với tra đơn (`T01730`). Nhưng 9 tin là trả lời ngắn, đoán đáp án không lý do (`T00892`, `T01142`). 7 trong 10 tin `hoi_sau` chỉ là "tôi không hiểu", "giải thích đi", "cho ví dụ" (`T01726`–`T01728`) hoặc nhờ Snoop trả lời hộ | **Cả hai.** Khi hứng thú thì tự nêu ý, phản biện bạn học AI. Khi bí câu hỏi thì nhờ Snoop trả lời hộ, hoặc nhắn ngắn đòi giải thích lại thay vì tự nghĩ | 3/5 đạt. Đúng và rõ: `T00846` (góp ý cụ thể phần còn thiếu), `T00885` (đủ ví dụ few-shot đúng và sai), `T01730`. **Từ chối nhầm** `T00976`: bảo capabilities "bài hôm nay chưa nói tới", trong khi đây là một trong năm phần system prompt của ngày học 4. **Không trả lời đúng điều hỏi** `T01725`: xin ví dụ lọc kết quả công cụ, AI chỉ nhắc lại đáp án A rồi hỏi ngược; bị hỏi thêm 3 lần (`T01726`–`T01728`) vẫn không đưa ví dụ | Nguyễn Ánh Dương |
+| HV8B9262 (pro user 3) | | | | | | | Đinh Lê Thịnh |
+| HV368544 (pro user 4) | | | | | | | Đinh Lê Thịnh |
+
+**Ghi chú chân dung 1, 2 (Dương):** đọc toàn bộ log 02, 04, 05, 06, 07, 08 của hai người, cả kỳ chứ không chỉ 17–30/11. Pro user 2 có 26/34 tin trước 17/11, nên số đếm của nhóm (17–30/11) thấp hơn mức dùng thật. Nhãn A gắn khi đọc theo 11 luật của bộ nhãn A, để Thịnh đối chiếu với nhãn model. Trích dẫn dưới 20 chữ, dẫn bằng mã tin.
 
 ## So với số đông
 
@@ -38,19 +54,22 @@
 
 **Câu hỏi:** Sản phẩm có đang giúp người học hiểu bài trước buổi lớp không, và tính năng AI có đáng đầu tư tiếp không?
 
-> *Bản nháp (Dương), dựa trên số Chặng 2 đã kiểm chéo với Thảo, nhãn Chặng 3 (mẫu 300 tin) và phân nhóm Chặng 4. Còn chờ chân dung pro user.*
-
-**Kết luận:** **Chưa đủ chứng cứ.** Preclass đang giúp một nhóm nhỏ học trọn một ngày học trước buổi lớp. Tính năng AI chưa cho thấy giúp người học hiểu bài hơn, nên chưa nên đầu tư theo hướng tăng số tin nhắn.
+**Kết luận:** **Chưa đủ chứng cứ.** Preclass mới giúp một nhóm nhỏ học trọn một ngày học trước buổi lớp, còn trợ giảng AI chưa cho thấy giúp hiểu bài hơn, nên chưa nên đầu tư theo hướng tăng số tin nhắn.
 
 | Con số chứng minh | Định nghĩa | Mẫu số |
 |---|---|---|
-| **45 người (14,2%)** có ít nhất 1 ngày học hoàn tất, tổng **63 ngày học** (North Star) | Người có ít nhất 1 cặp người × ngày học đạt cả hai điều kiện: có ≥1 video phát ≥90% độ dài (gộp đoạn trùng) **và** tự hỏi / trả lời bạn học AI / viết sổ trong cùng ngày học | 317 người hoạt động 17–30/11, đã lọc 28 tài khoản |
-| **32,3%** người mở video xem hoàn thành ≥1 video. Giảm từ 42,4% (tuần 17–22) xuống 21,9% (tuần 23–29) | Người có ≥1 video phát ≥90% độ dài | 310 người mở video 17–30/11 |
-| Người tự hỏi Snoop quay lại tuần sau **55,9%**, thấp hơn người không hỏi (**67,2%**). **31,4%** tin gửi AI là câu do nút tự điền | Quay lại = có ≥1 ngày hoạt động tuần 23–29/11. Tin tự điền = khớp 2 câu mở đầu do app sinh ra | Retention: 34 người tự hỏi và 125 người không tự hỏi, trong 159 người hoạt động tuần 17–22. Tin tự điền: 183/582 tin, 17–30/11 |
-| Trong tin gửi AI, chỉ **20,3%** là hỏi sâu hoặc nêu ý riêng; **26,7%** là theo khuôn (bấm nút, đáp ngắn) | Nhãn A do model gắn (khớp nhãn chốt 21/30), áp lại luật 1 cho tin nút tự điền | Mẫu 300 tin ngẫu nhiên từ 2.049 tin đã lọc, 16/09–30/11 |
+| **45 người (14,2%)** có ít nhất 1 ngày học hoàn tất, tổng **63 ngày học** (North Star) | Cặp người × ngày học có ≥1 video phát ≥90% độ dài (gộp đoạn trùng) **và** tự hỏi AI / trả lời bạn học AI / viết sổ trong cùng ngày học | 317 người hoạt động 17–30/11, đã lọc 28 tài khoản |
+| **32,3%** người mở video xem hết ≥1 video, và đang giảm: **42,4% → 21,9%** từ tuần 17–22 sang tuần 23–29 | Người có ≥1 video phát ≥90% độ dài (gộp đoạn trùng) | 100/310 người mở video 17–30/11 (tuần: 64/151 và 53/242) |
+| Chỉ **20,3%** tin gửi AI là hỏi sâu hoặc nêu ý riêng; **26,7%** là theo khuôn (bấm nút tự điền, trả lời ngắn) | Nhãn A (bộ 7 nhãn ICAP rút gọn) do model gắn, khớp nhãn tay 21/30; tin khớp câu nút tự điền luôn tính là bấm nút | 300 tin lấy ngẫu nhiên từ 2.049 tin đã lọc, 16/09–30/11 |
 
-**Một đề xuất cho đội sản phẩm:** chưa mở rộng trợ giảng AI theo số tin. Ưu tiên hai việc:
-1. Giữ người học qua 10% đầu video. Đây là chỗ bỏ dở mạnh nhất: số cặp còn xem tụt từ 96% xuống 87%, chưa kể 42% cặp mở video mà không phát.
-2. Nối AI với Sổ hiểu bài: sau một lượt hỏi đáp, gợi ý người học viết lại ý vừa hỏi vào sổ. Như vậy AI đo được bằng việc người học tự giải thích, không chỉ bằng việc AI đã trả lời.
+**Thêm từ phân nhóm và pro user.**
+- **Video và tự xử lý đi cùng nhau.** Nhóm Học chủ động (29 người, 9,1%) xem hết ≥1 video **75,9%**, so với **38,9%** ở nhóm Học đều, dù xem video không nằm trong định nghĩa nhóm. Ngày học có video xem hết thì có tự xử lý trong cùng ngày **28,6%**, so với **20,3%** ở ngày chưa xem hết (giả thuyết 1).
+- **Nhắn nhiều chưa phải hỏi sâu.** Người tự hỏi Snoop quay lại tuần sau **55,9%** (19/34), thấp hơn người không hỏi (**67,2%**, 84/125). Hai pro user đọc kỹ có 7/10 câu trả lời của AI đạt; 3 câu hỏng là AI từ chối nhầm nội dung có trong bài (`T01763`, `T00976`) hoặc 4 lần không đưa được ví dụ khi người học xin (`T01725`–`T01728`).
 
-**Một điều tracking còn thiếu:** **kết quả câu hỏi bật lên giữa video** (người học chọn đáp án nào, đúng hay sai). Đây là dấu vết gần nhất với "hiểu bài", nhưng file 04 không ghi; chỉ biết người học trả lời sai khi họ bấm nút "Vì sao mình chọn sai câu này?". Có dữ liệu này thì mới so được người dùng AI và người không dùng có trả lời đúng nhiều hơn không.
+**Một đề xuất cho đội sản phẩm:** đầu tư AI theo **chất lượng câu trả lời và việc người học tự giải thích**, không theo số tin. Cụ thể:
+- sửa lỗi từ chối nhầm, bằng cách cho Snoop đọc đủ nội dung cả ngày học, không chỉ đoạn đang xem;
+- sau mỗi lượt hỏi đáp, gợi ý người học viết lại ý vừa hỏi vào Sổ hiểu bài.
+
+Thước đo thành công là North Star (ngày học có video xem hết **và** có tự xử lý), không phải số tin AI.
+
+**Một điều tracking còn thiếu:** **kết quả câu hỏi bật lên giữa video** (người học chọn đáp án nào, đúng hay sai). Đây là dấu vết gần nhất với "hiểu bài", nhưng file 04 chỉ ghi việc tua qua câu hỏi (`tua_qua_cau_hoi`), không ghi câu trả lời. Có dữ liệu này mới so được người dùng AI có trả lời đúng nhiều hơn người không dùng hay không.

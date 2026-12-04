@@ -9,7 +9,9 @@ Lưu dự đoán nhãn A của v1 cho đủ 30 tin trước khi mở `nhan_nguoi
 | Người 1 với người 2 (trước khi chốt) | 30 tin | 14 | 46,7% (kappa 0,33) |
 | Model (prompt v1) với nhãn chốt | 30 tin | 21 | 70,0% |
 | Model (prompt v1) với nhãn chốt | 15 tin sau | 10 | 66,7% |
-| Model (prompt v2) với nhãn chốt | Cùng 15 tin sau | | Chưa chạy v2 |
+| Model (prompt v2) với nhãn chốt | Cùng 15 tin sau | 10 | 66,7% |
+
+**Đánh giá v2.** Dùng bốn lỗi trong 15 tin đầu để sửa quy tắc trong [`prompt.md`](prompt.md). [`holdout-v2.csv`](holdout-v2.csv) lưu 15 dự đoán cuối theo thứ tự phiếu. V2 giữ nguyên độ khớp 10/15: sửa đúng `T00350` (`coc_loc` → `ngoai_bai`), nhưng đổi `T00975` từ `hoi_sau` đúng sang `dap_ngan` sai. Dùng cùng model và nhiệt độ 0. V1 chạy CPU, v2 chạy GPU Vulkan, nên phép so sánh này có khác biệt thiết bị chạy.
 
 ## Bảng nhầm lẫn (prompt v1): hàng là nhãn chốt, cột là nhãn model
 
@@ -60,3 +62,5 @@ Mẫu ngẫu nhiên không hoàn lại từ 2.049 tin sau lọc, hạt giống `
 **Giả thuyết Chặng 2 có thể kiểm bằng nhãn.** Nhãn A giúp định nghĩa hành động tự xử lý kiến thức cho giả thuyết 1 và tách câu hỏi chủ động khỏi tin do nút sinh ra cho giả thuyết 2. Để kiểm hai giả thuyết, cần nối hành vi với dữ liệu video theo người và ngày học hoặc với cohort quay lại theo tuần. Mẫu 300 tin hiện chỉ ước tính phân bố tin, nên không dùng để kết luận về tỷ lệ quay lại hay xếp nhóm từng người.
 
 **Bàn giao cho dashboard.** Biểu đồ phân bố dùng mẫu số 300 **tin**, không dùng 317 người hoạt động trong cửa sổ KPI. Trong mẫu 300 có 86 tin thuộc 17–30/11. Khi trình bày phân bố toàn mẫu, ghi rõ khoảng 16/09–30/11 và cách loại tài khoản trước lấy mẫu.
+
+Dashboard áp thêm luật nhận diện câu nút tự điền, chuyển 26 dự đoán v1 sang `bam_nut`. Sau bước đó, `hoi_sau` + `neu_y_rieng` là 61/300 (20,3%), còn bảng trên lưu dự đoán gốc 82/300 (27,3%) để phân biệt hai cách tính. [Bảng phân bố dùng trên dashboard](../dashboard/partB_ai_nhan.csv)

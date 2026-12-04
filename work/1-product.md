@@ -9,12 +9,16 @@
 | Hỏi Snoop một câu *(Dương)* | `05_tutor_chat`: 1 dòng, `kenh = video_question`, `kieu = question` | `cau_hoc_vien_viet`, `cau_ai_tra_loi`, `vi_tri_trong_video_giay` | **Được:** hỏi gì, ở đâu trong bài, AI đáp gì. **Không:** có đọc, có hiểu câu trả lời không. Bấm mốc giờ Snoop gợi ý (nếu được ghi) chỉ thành `video_seeked` ở file 04, không nối được với câu trả lời. |
 | Bôi đen câu gợi ý trên slide, bấm hỏi *(Dương)* | `05_tutor_chat`: 1 dòng `kieu = question`, giống hệt câu tự gõ | `cau_hoc_vien_viet` mở đầu "giải thích giúp mình đoạn này trong bài giảng: …" | **Có thể nói sai:** không có cột đánh dấu tin do nút sinh ra, chỉ tách được nhờ câu mở đầu (423/2.049 tin ≈ 21%). Không tách thì số câu "tự hỏi" bị thổi phồng. Bôi đen mà không bấm hỏi thì không có dấu vết. |
 | Mở Sổ hiểu bài, viết 1 ý, nhờ Snoop nhận xét *(Dương)* | `08_notebook_events`: `so_hieu_bai_opened` → `so_hieu_bai_reviewed` → `so_hieu_bai_closed`. `07_notebook_entries`: 1 dòng cho ý đã viết | 08: `module`, `so_y_da_viet`, `lan_nho_nhan_xet`, `so_giay`. 07: `hoc_vien_viet`, `snoop_nhan_xet`, `so_lan_nho_nhan_xet` | **Được:** viết ý nào, nhờ nhận xét mấy lần, Snoop bảo sửa gì. **Không:** các bản viết trước (07 chỉ giữ bản cuối). **Có thể nói sai:** `closed` chỉ có 19 dòng so với 487 dòng `opened`, nên không đo được thời gian mở sổ. |
+| Hỏi đích danh Snoop và xem ai thực sự trả lời *(Thịnh, đối chiếu log)* | `05_tutor_chat`: `kenh = video_question` | `agent_duoc_goi`, `agent_tra_loi`, `vi_tri_trong_video_giay` | Hai trường agent phân biệt người được gọi và người trả lời. Vị trí có thể trống, nên chỉ tính được vị trí hỏi khi có dữ liệu. |
+| Trả lời một lời của bạn học AI *(Thịnh, đối chiếu log)* | `05_tutor_chat`: `kenh = video_discussion_reply`. Nối `dang_tra_loi_loi_ai_ma` với `loi_ai_ma` ở `06_ai_classmate_messages` theo cùng `ma_hv` khi có mã. | 05: `kieu`, `dang_tra_loi_loi_ai_ma`. 06: `agent`, `loi_ai_ma`, `thoi_diem_vn` | File 06 ghi lời AI hiện ra và có thể lặp khi xem lại. File 05 ghi phản hồi người học đã gửi. Đếm lượt hiện như lượt trả lời sẽ làm tăng giả mức tham gia. |
 
 **Câu hỏi Snoop và câu trả lời** (Thảo): ![](./img/snoop-thao.png)
 
 **Câu hỏi Snoop và câu trả lời** (Dương): ![](./img/snoop-duong.png)
 
 Câu trả lời đó có giúp bạn hiểu không, vì sao: **Có.** Hỏi "ML khác gì LLM" (Ngày 1, Phần 1). Snoop nói rõ LLM là một họ mô hình *trong* ML, cho ví dụ "lọc thư rác là ML nhưng không cần LLM", và chỉ mốc 02:20, 02:45 để xem lại.
+
+**Câu hỏi Snoop và câu trả lời** (Thịnh): ![](./img/snoop-thinh.png)
 
 ## Core Action Card (Bước 2)
 

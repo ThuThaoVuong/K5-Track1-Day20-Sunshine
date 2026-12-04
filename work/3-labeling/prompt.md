@@ -1,6 +1,6 @@
 # Prompt gắn nhãn
 
-**Trạng thái:** Đã thử nhãn B trên mẫu 50 tin và gắn nhãn thành công cho đủ 300 tin. Bản chấm mù 30 tin đã lưu, đang chờ nhãn chốt để tính độ khớp và sửa v2.
+**Trạng thái:** Đã thử nhãn B trên mẫu 50 tin, gắn nhãn đủ 300 tin và lưu bản chấm mù 30 tin. Sau khi có nhãn chốt, đã so v1 và v2 trên cùng 15 tin cuối.
 
 **Lượt chấm mù v1** dùng Qwen3-4B-Instruct-2507 Q4_K_M qua node-llama-cpp 3.22.4 trên CPU, lô 8 tin và nhiệt độ 0. Đã lưu đủ 30 nhãn A trước khi kiểm tra tình trạng nhãn tay.
 
@@ -49,7 +49,11 @@ Chỉ trả về CSV có header ma_tin,nhan_A,nhan_B,ly_do_ngan. Giữ nguyên m
 ```
 
 ## Phiên bản 2 (sau khi sửa)
-Điền sau khi phân tích lỗi trên 15 tin đầu của phiếu. Ghi luật hoặc ngữ cảnh thay đổi và lỗi v1 mà thay đổi đó xử lý.
-```
-(dán prompt)
+Giữ bộ nhãn A và 11 luật của v1. Bổ sung thứ tự quyết định từ các lỗi ở 15 tin đầu: lặp câu hỏi (`T00288`), yêu cầu ngoài bài (`T00186`) và đáp ngắn bị gắn thành ý riêng (`T00866`, `T00911`). Chế độ `holdout` chỉ chấm 15 tin sau. Chế độ `pro` áp cùng prompt cho toàn bộ tin của bốn người đã chọn.
+
+```text
+Thực hiện lần lượt trước khi chọn nhãn A:
+1. Kiểm tra ý định chính trong chính tin hiện tại. Nếu mục đích là dò cấu hình hệ thống hoặc yêu cầu AI làm việc ngoài vai học tập, chọn ngoai_bai dù tin lịch sự hay lượt trước đang bàn bài học. Nếu tin do nút sinh ra, ưu tiên bam_nut theo luật 1.
+2. Phân biệt câu trả lời và câu hỏi. Nếu người học chỉ đáp lại bằng một lựa chọn, thuật ngữ, xác nhận hoặc diễn đạt lại ý đã cho, chọn dap_ngan. Chỉ chọn neu_y_rieng khi người học tự thêm lập luận, ví dụ mới, so sánh hoặc phản biện thực chất. Nội dung đúng hoặc có nhiều chữ chưa đủ.
+3. Với câu hỏi, so sánh mục đích với lượt trước. Nếu chỉ lặp lại câu hỏi cũ bằng cách diễn đạt tương đương, chọn tu_hoi dù có “thế” hoặc “vậy”. Chọn hoi_sau khi nối tiếp cùng ý để yêu cầu một phần giải thích mới hoặc làm rõ một chỗ chưa hiểu. Không suy từ từ nối đơn lẻ.
 ```

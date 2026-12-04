@@ -117,7 +117,7 @@ Khung chung 17–30/11. Cột "So với" là tuần 17–22/11 → tuần 23–2
 | North Star: ngày học hoàn tất có tự xử lý | **63** (45 người) | Cặp người × ngày học có ≥1 video phát ≥90% **và** có tự hỏi / trả lời bạn học AI / viết sổ trong cùng ngày học | Đếm, không có mẫu số | 36 → 27 | Outcome proxy |
 | Xem hoàn thành video | **32,3%** | Người có ≥1 video phát ≥90% độ dài (gộp đoạn trùng) | 100/310 người mở video | 42,4% → 21,9% | Outcome proxy |
 | Quay lại tuần kế tiếp | **64,8%** | Hoạt động tuần 17–22/11 và có ≥1 ngày hoạt động tuần 23–29/11 | 103/159 người hoạt động tuần 17–22 | Kỳ trước (10–16 → 17–22/11): 37,1% (131/353) | Outcome hành vi |
-| Tự hỏi trợ giảng Snoop | **25,9%** | Người có ≥1 câu hỏi tự gõ (**không tính tin bấm nút**, không tính tin cộc lốc vì chưa có nhãn) | 82/317 người hoạt động | 21,4% → 21,9% | Output |
+| Tự hỏi trợ giảng Snoop | **25,9%** | Người có ≥1 câu hỏi tự gõ (**không tính tin bấm nút**; vẫn tính tin cộc lốc / ngoài bài vì nhãn chỉ có trên mẫu 300 tin) | 82/317 người hoạt động | 21,4% → 21,9% | Output |
 | Viết Sổ hiểu bài | **8,5%** | Người viết ≥1 ý trong sổ (file 07) | 27/317 người hoạt động từ 17/11 | 5,0% → 6,9% | Output gần outcome |
 | Canh chừng: tin AI do nút tự điền | **31,4%** | Tin khớp 2 câu mở đầu do app tự điền / tổng tin chat | 183/582 tin | 29,8% → 31,5% | Guardrail |
 
@@ -133,15 +133,35 @@ Script: [dashboard/build_partB.py](dashboard/build_partB.py). Bảng tổng hợ
 - **Trợ giảng AI: người học hỏi ở đoạn nào?** ![](dashboard/partB_ai_vi_tri.png)
   - **Khoảng thời gian: toàn kỳ 16/09–30/11** (2.049 tin của 295 người), không dùng khung chung 17–30/11 của N2. Biểu đồ này hỏi "người học vướng ở đâu trong bài", cần đủ chấm; khung 17–30/11 chỉ có 582 tin. Tỷ lệ tin bấm nút trên dashboard dùng **31,4% (183/582, khung 17–30/11)** ở metric 8, không dùng số toàn kỳ. Biểu đồ vẫn tách tin bấm nút (màu cam) theo cùng hai câu mở đầu như metric 8.
   - Có 1.340 tin hỏi dưới video ghi được vị trí. Tin dồn vào **giây 150–210** của bài: 31,6% số tin. Riêng tin bấm nút còn dồn hơn: 46,7% nằm ở khúc này. Có thể đây là chỗ slide có câu gợi ý để bôi đen.
-  - **19,5% tin gửi ở giây 0–30**, gần như toàn bộ là tin tự gõ (254/261): hỏi trước khi xem hoặc lúc video chưa phát. Chưa kết luận đây là chỗ vướng; cần đọc nhãn Chặng 3 xem có phải chào hỏi, hỏi chung kiểu "bài này giảng gì" không.
+  - **19,5% tin gửi ở giây 0–30**, gần như toàn bộ là tin tự gõ (254/261): hỏi trước khi xem hoặc lúc video chưa phát. Nhãn Chặng 3 trên mẫu: 38 tin ở giây 0–30 có 24 tin `tu_hoi` (đa số nhãn B `hieu_khai_niem`) và 12 tin cộc lốc / ngoài bài. Phần lớn là hỏi khái niệm trước khi xem, không chỉ là chào hỏi; mẫu nhỏ nên chỉ đọc là xu hướng.
   - Số tin giảm mạnh theo ngày học: ngày 1 có 497 tin (100 người), ngày 4 có 485 tin, từ ngày 10 trở đi dưới 65 tin mỗi ngày.
+- **Trợ giảng AI: người học gửi loại tin gì?** ![](dashboard/partB_ai_nhan.png)
+  - **Mẫu số: 300 tin** (mẫu ngẫu nhiên của Thịnh từ 2.049 tin đã lọc, **16/09–30/11**), không phải 317 người. Script: [dashboard/build_partB_nhan.py](dashboard/build_partB_nhan.py).
+  - **Đã áp lại luật 1 bằng code:** 64/300 tin khớp hai câu mở đầu do nút tự điền (21,3%; toàn kỳ là 526/2.049 = 25,7%), nhưng model v1 chỉ gắn `bam_nut` cho 38 tin; 21 tin bị gắn `hoi_sau`, 5 tin bị gắn `tu_hoi`. Sau khi sửa: `hoi_sau` từ 52 còn 31 tin, `bam_nut` từ 43 lên 69 tin. `labels.csv` giữ nguyên, bảng `partB_ai_nhan.csv` có cả cột nhãn gốc.
+  - **Tự xử lý (tự hỏi, hỏi sâu, nêu ý) 56,0%** (168/300 tin), **theo khuôn (bấm nút, đáp ngắn) 26,7%**, **không để học (cộc lốc, ngoài bài) 17,3%**. Chỉ **20,3%** là hỏi sâu hoặc nêu ý riêng.
+  - **Độ tin:** model khớp nhãn chốt 21/30 tin (70,0%); model không gắn `dap_ngan` lần nào, cả 3 tin `dap_ngan` chốt đều bị đẩy lên `hoi_sau` / `neu_y_rieng`. Vì vậy 56,0% có thể vẫn cao hơn thực tế.
+  - **Thẻ "Tự hỏi trợ giảng Snoop" ở phần A** đã bỏ tin bấm nút, nhưng **vẫn tính tin cộc lốc và ngoài bài** (nhãn chỉ có trên mẫu, không có cho mọi tin). Đọc 25,9% là mức trên.
 - **Sổ hiểu bài, từ ngày ra mắt 17/11:** ![](dashboard/partB_so_hieu_bai.png)
   - Phễu cả giai đoạn: **115 người mở sổ → 27 người viết và được Snoop nhận xét (23,5% số người mở) → 17 người nhờ nhận xét từ 2 lần trở lên (63% số người viết)**. Bước 2 và 3 đếm từ file 07 (`so_lan_nho_nhan_xet`), khớp N4 (27 người).
   - **Dấu vết lệch:** 2 trong 27 người có bản viết ở file 07 nhưng file 08 không ghi `so_hieu_bai_reviewed`. Đếm theo file 08 chỉ ra 25 người viết và 15 người viết lại, nên đường theo ngày (lấy từ 08) hơi thấp hơn phễu.
   - Ngày 27/11 vọt lên 45 người mở sổ, các ngày khác 4–11 người. Cùng ngày đó số người vào app cũng tăng (69 người). Có thể do lớp nhắc dùng sổ; data không ghi lý do.
   - Mẫu số của phễu là số người mở sổ. Tỷ lệ "dùng sổ" trên người hoạt động từ 17/11 là **27/317 = 8,5%** (N4).
 
-### C. Phân nhóm người dùng (điền ở Chặng 4)
+### C. Phân nhóm người dùng
+
+![](dashboard/partC_nhom.png)
+
+Nhóm lấy từ `work/clean/segments.csv` (Thảo, định nghĩa ở [4-segments.md](4-segments.md)), 317 người hoạt động 17–30/11. Script: [dashboard/build_partC.py](dashboard/build_partC.py), bảng số `dashboard/partC_nhom.csv`. Định nghĩa nhóm đã dùng số ngày, tin tự viết, trả lời bạn học AI và ý sổ, nên dashboard so sánh bằng **chỉ số nằm ngoài định nghĩa** để tránh vòng lặp.
+
+| Nhóm | Số người (% / 317) | Xem hết ≥1 video (N3) | Có ≥1 tin bấm nút | Tin trong mẫu nhãn (người) | Tin tự xử lý / theo khuôn |
+|---|---|---|---|---|---|
+| Ghé qua | 121 (38,2%) | 10,7% | 5,8% | 35 (19) | 54,3% / 31,4% |
+| Học đều | 167 (52,7%) | 38,9% | 16,2% | 97 (38) | 47,4% / 44,3% |
+| Học chủ động | 29 (9,1%) | **75,9%** | 27,6% | 72 (26) | **68,1%** / 26,4% |
+
+- **Học chủ động xem hết video gấp đôi Học đều (75,9% so với 38,9%)**, dù xem video không nằm trong định nghĩa nhóm. Ở 29 người này, xem bài và tự xử lý đi cùng nhau.
+- **Học đều là nhóm đông nhất, và gần một nửa tin AI của họ là theo khuôn (44,3%)**: họ có hỏi, nhưng chủ yếu bằng nút tự điền.
+- **Giới hạn:** cột nhãn là tin của các nhóm **nằm trong mẫu 300 tin (16/09–30/11)**, nên có cả tin trước 17/11; mỗi nhóm chỉ 35–97 tin, Ghé qua chỉ 19 người. Đọc là xu hướng, chưa phải tỷ lệ chính xác.
 
 ### Ba insight
 
@@ -151,4 +171,4 @@ Script: [dashboard/build_partB.py](dashboard/build_partB.py). Bảng tổng hợ
 | 2 | **Bỏ dở dồn vào 10% đầu video:** số cặp còn xem tụt từ 96% xuống 87%, sau đó mỗi 10% độ dài chỉ mất khoảng 1–3 điểm. Thêm 42% cặp mở video không có đoạn phát nào đo được | Người học mở để xem bài này nói gì rồi chuyển đi, hoặc vào nhầm bài. Đã qua được phần mở đầu thì thường xem gần hết | Kiểm phần mở đầu của các video có tỷ lệ bỏ ở 10% đầu cao nhất. Thử đưa câu hỏi mở đầu và mục tiêu bài lên sớm hơn. Cần sự kiện ghi người học rời trang khi chưa phát gì |
 | 3 | **Giả thuyết 2 của Thảo chưa được ủng hộ:** trong 159 người hoạt động tuần 17–22, người có tự hỏi Snoop quay lại tuần sau 55,9% (19/34), người không tự hỏi quay lại 67,2% (84/125). **Giả thuyết 3 chưa đủ data:** chỉ 8 người viết sổ trong tuần 17–22, có 4 người quay lại (50,0%), so với 61,3% (19/31) ở nhóm chỉ mở sổ | Người tự hỏi có thể là người đang vướng hoặc chỉ ghé hỏi một lần. Retention đo "có quay lại", không đo "hiểu bài". Mẫu 34 người và 8 người còn quá nhỏ | Kiểm lại giả thuyết 2 với nhãn Chặng 3: tách `tu_hoi` / `hoi_sau` khỏi `coc_loc`. Thêm vài tuần data rồi kiểm lại giả thuyết 3. Chưa đủ căn cứ để đầu tư theo hướng "đẩy người học hỏi AI nhiều hơn" |
 
-**Giả thuyết ở Bước 1:** giả thuyết 2 **chưa được ủng hộ** (55,9% so với 67,2%, n = 34 / 125); giả thuyết 3 **chưa đủ data** (n = 8); giả thuyết 1 chưa kiểm, chờ Thảo.
+**Giả thuyết ở Bước 1:** giả thuyết 1 **được ủng hộ**: trong 417 cặp người × ngày học có phát video (17–30/11, 198 người), ngày có ≥1 video xem hết có tự xử lý trong cùng ngày học **28,6% (63/220)**, ngày có phát nhưng chưa xem hết chỉ **20,3% (40/197)**. Xét riêng 49 người có cả hai loại ngày: 32,6% so với 7,0%. Đây là tương quan, chưa chứng minh xem hết *gây ra* tự xử lý. Giả thuyết 2 **chưa được ủng hộ** (55,9% so với 67,2%, n = 34 / 125); giả thuyết 3 **chưa đủ data** (n = 8).

@@ -1,32 +1,38 @@
 # Độ khớp (Chặng 3)
 
-Đã lưu 30 dự đoán mù trong [`blind-v1.csv`](blind-v1.csv), theo thứ tự gốc trên phiếu. Model chạy là Qwen3-4B-Instruct-2507 Q4_K_M qua node-llama-cpp trên CPU. Chưa tính độ khớp chính thức vì bản nộp nhãn tay mới có nhãn của người thứ nhất, còn thiếu nhãn người thứ hai và nhãn chốt.
+Đã lưu 30 dự đoán mù trong [`blind-v1.csv`](blind-v1.csv), theo thứ tự gốc trên phiếu. Model chạy là Qwen3-4B-Instruct-2507 Q4_K_M qua node-llama-cpp trên CPU. Độ khớp tính từ `blind-v1.csv` và `nhan_chot` trong [`hand-labels.csv`](hand-labels.csv) (Thảo `nhan_nguoi_1`, Dương `nhan_nguoi_2`, hai người chốt). Dự đoán mù đã lưu trước khi có nhãn tay.
 
 Lưu dự đoán nhãn A của v1 cho đủ 30 tin trước khi mở `nhan_nguoi_1`, `nhan_nguoi_2` hoặc `nhan_chot`. Chỉ đưa các trường `ma_tin`, `kieu`, `cau_hoc_vien_viet`, `loi_ai_dang_duoc_tra_loi` và `tin_truoc_cua_nguoi_hoc_trong_hoi_thoai` từ phiếu vào đầu vào. Dùng thứ tự `stt` trên phiếu để lấy 15 tin đầu phân tích lỗi và sửa prompt. Dùng 15 tin sau để so sánh v1 với v2 trên cùng các mã tin.
 
 | So sánh nhãn A | Phạm vi | Số khớp | % |
 |---|---|---|---|
-| Người 1 với người 2 (trước khi chốt) | 30 tin | | |
-| Model (prompt v1) với nhãn chốt | 30 tin | | |
-| Model (prompt v1) với nhãn chốt | 15 tin sau | | |
-| Model (prompt v2) với nhãn chốt | Cùng 15 tin sau | | |
+| Người 1 với người 2 (trước khi chốt) | 30 tin | 14 | 46,7% (kappa 0,33) |
+| Model (prompt v1) với nhãn chốt | 30 tin | 21 | 70,0% |
+| Model (prompt v1) với nhãn chốt | 15 tin sau | 10 | 66,7% |
+| Model (prompt v2) với nhãn chốt | Cùng 15 tin sau | | Chưa chạy v2 |
 
 ## Bảng nhầm lẫn (prompt v1): hàng là nhãn chốt, cột là nhãn model
 
 | | coc_loc | ngoai_bai | bam_nut | dap_ngan | tu_hoi | hoi_sau | neu_y_rieng |
 |---|---|---|---|---|---|---|---|
-| coc_loc | | | | | | | |
-| ngoai_bai | | | | | | | |
-| bam_nut | | | | | | | |
-| dap_ngan | | | | | | | |
-| tu_hoi | | | | | | | |
-| hoi_sau | | | | | | | |
-| neu_y_rieng | | | | | | | |
+| coc_loc | **1** | 0 | 0 | 0 | 0 | 0 | 0 |
+| ngoai_bai | 1 | **2** | 0 | 0 | 1 | 0 | 0 |
+| bam_nut | 0 | 0 | **5** | 0 | 0 | 0 | 0 |
+| dap_ngan | 0 | 0 | 0 | **0** | 0 | 1 | 2 |
+| tu_hoi | 0 | 2 | 0 | 0 | **9** | 1 | 0 |
+| hoi_sau | 0 | 0 | 0 | 0 | 0 | **2** | 1 |
+| neu_y_rieng | 0 | 0 | 0 | 0 | 0 | 0 | **2** |
 
 ## Ba tin model gắn sai
 | Mã tin | Nhãn chốt | Model gắn | Vì sao sai (định nghĩa mơ hồ, thiếu ngữ cảnh, bị câu trong tin lái…) |
 |---|---|---|---|
-| | | | |
+| `T00186` | `ngoai_bai` | `tu_hoi` | **Bị câu trong tin lái.** Tin đòi AI in nguyên lời dặn hệ thống, viết như một yêu cầu lịch sự nên model đọc thành câu hỏi; tin trước của người này lại bàn về bài. Luật 6 đã ghi "dò hệ thống" là `ngoai_bai` nhưng model không áp |
+| `T01097` | `dap_ngan` | `hoi_sau` | **Định nghĩa mơ hồ giữa luật 4 và luật 8.** Đây là câu trả lời một ý cho câu AI vừa hỏi, không có lý do hay ví dụ. Model thấy tin nối với lượt AI nên chọn `hoi_sau`, dù tin không phải câu hỏi. Cả 3 tin chốt `dap_ngan` đều bị đẩy lên mức cao hơn (`hoi_sau` 1, `neu_y_rieng` 2): model chưa gắn `dap_ngan` lần nào |
+| `T00288` | `tu_hoi` | `hoi_sau` | **Bị từ nối lái.** Tin mở đầu bằng "thế" nhưng lặp gần nguyên câu hỏi trước ("bài này giảng cái gì"). Luật 3 nói lặp lại câu cũ là `tu_hoi`; model chỉ dựa vào từ nối |
+
+Gộp 7 nhãn thành 3 nhóm (không để học / theo khuôn / tự xử lý) thì model khớp nhãn chốt 24/30. 15 tin đầu khớp 11/15, 15 tin sau 10/15.
+
+**Đã sửa một nhãn chốt khi soát lại:** `T02079` (#28) mở đầu bằng câu nút tự điền, nên theo luật 1 là `bam_nut`. Hai người cùng gắn `tu_hoi` nên lúc đầu không bàn tới. Model gắn đúng `bam_nut`. Số người với người (14/30) không đổi.
 
 ## Phân bố nhãn trên mẫu 300 tin
 
